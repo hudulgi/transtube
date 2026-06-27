@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>TransTube 설정</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 20px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; gap: 12px; }
+    .row label { font-weight: 600; }
+    .row .hint { font-weight: 400; color: #666; font-size: 12px; display: block; }
+    input[type="text"], select { padding: 6px 8px; min-width: 220px; }
+    input[type="range"] { width: 220px; }
+    #status { color: #0a7d28; height: 18px; font-size: 13px; }
+    button { padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>TransTube 설정</h1>
+
+  <div class="row">
+    <label>자막 켜기<span class="hint">유튜브에 번역 자막 오버레이 표시</span></label>
+    <input type="checkbox" id="enabled" />
+  </div>
+
+  <div class="row">
+    <label>백엔드 주소<span class="hint">DeepL/STT 프록시 서버 URL</span></label>
+    <input type="text" id="backendUrl" placeholder="http://localhost:8000" />
+  </div>
+
+  <div class="row">
+    <label>원본 언어</label>
+    <select id="sourceLang">
+      <option value="auto">자동 감지</option>
+      <option value="EN">영어</option>
+      <option value="JA">일본어</option>
+      <option value="ZH">중국어</option>
+      <option value="ES">스페인어</option>
+      <option value="FR">프랑스어</option>
+      <option value="DE">독일어</option>
+      <option value="KO">한국어</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>번역 대상 언어</label>
+    <select id="targetLang">
+      <option value="KO">한국어</option>
+      <option value="EN-US">영어(미국)</option>
+      <option value="JA">일본어</option>
+      <option value="ZH">중국어</option>
+      <option value="ES">스페인어</option>
+      <option value="FR">프랑스어</option>
+      <option value="DE">독일어</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>자막 소스 경로</label>
+    <select id="forcePath">
+      <option value="auto">자동 (자막 있으면 캡션, 없으면 STT)</option>
+      <option value="captions">캡션만</option>
+      <option value="stt">STT만</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>STT 방식<span class="hint">자막 없는 영상 처리 방식</span></label>
+    <select id="sttMode">
+      <option value="extract">선처리 (오디오 추출 → 정확 싱크)</option>
+      <option value="live">실시간 (탭 오디오 캡처 → 몇 초 지연)</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>시작 시 자막 버퍼링<span class="hint">선처리 방식에서 자막 확보될 때까지 재생 잠깐 대기</span></label>
+    <input type="checkbox" id="holdAtStart" />
+  </div>
+
+  <div class="row">
+    <label>자막 진행률 표시<span class="hint">선처리 중 "자막 NN%" 배지 표시</span></label>
+    <input type="checkbox" id="showProgress" />
+  </div>
+
+  <div class="row">
+    <label>글자 크기<span class="hint"><span id="fontSizeVal"></span>px</span></label>
+    <input type="range" id="fontSizePx" min="14" max="48" step="1" />
+  </div>
+
+  <div class="row">
+    <label>자막 위치</label>
+    <select id="position">
+      <option value="bottom">하단</option>
+      <option value="top">상단</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>배경 불투명도<span class="hint"><span id="bgOpacityVal"></span></span></label>
+    <input type="range" id="bgOpacity" min="0" max="1" step="0.05" />
+  </div>
+
+  <div class="row">
+    <button id="save">저장</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

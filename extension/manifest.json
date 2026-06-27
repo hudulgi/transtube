@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "TransTube — YouTube 번역 자막",
+  "version": "0.4.4",
+  "description": "유튜브 영상에 싱크가 맞는 DeepL 번역 자막을 오버레이로 표시합니다.",
+  "permissions": ["storage", "offscreen", "scripting"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content/stt.js", "content/overlay.js"],
+      "css": ["content/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TransTube"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["offscreen/player.html", "content/pcm-worklet.js"],
+      "matches": ["*://www.youtube.com/*"]
+    }
+  ]
+}
